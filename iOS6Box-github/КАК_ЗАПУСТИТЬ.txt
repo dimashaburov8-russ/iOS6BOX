@@ -1,0 +1,31 @@
+iOS 6 Box — состояние и инструкция (Windows)
+
+УЖЕ СДЕЛАНО АВТОМАТИЧЕСКИ:
+  firmware\iPhone2,1_6.1_10B141_Restore.ipsw   скачан, SHA-1 проверен
+  tools\firmware-catalog.json                   скачан
+  tools\qemu\qemu-system-arm.exe                собран (машины n88 / iPhone-4 / iPod-Touch-4G есть)
+  devices\n88ap-10B141\jailbreak.json           создан (JB через boot-args + AppSync)
+
+ЧТО ОСТАЛОСЬ (мак не нужен — используем бесплатный GitHub Actions):
+  devices\n88ap-10B141\  — подготовленный образ: kboot.bin, nand\, nor.bin.
+  На Windows этот шаг невозможен: FirmwareKit требует loop-устройства и монтирование HFS+.
+  Решение: загрузите папку iOS6Box в бесплатный публичный GitHub-репозиторий,
+  откройте Actions → Prepare iOS 6 device → Run workflow, скачайте артефакт
+  n88ap-10B141-jailbroken и распакуйте его в devices\n88ap-10B141\.
+  Подробно: docs\NO_MAC.md (альтернатива с маком: docs\PREPARE-BUNDLE.md)
+
+ПОСЛЕ ТОГО КАК ОБРАЗ ПОЛУЧЕН:
+  1) Скопируйте папку devices\n88ap-10B141\ с Mac на этот компьютер.
+  2) Запустите: launchers\windows\Start-iOS6.bat
+  3) Нажмите «Импорт образа» и выберите эту папку.
+  4) Нажмите «Активировать iOS».
+
+ПРОВЕРКА:
+  py -3 tools\verify_setup.py
+
+Если нужно пересобрать всё с нуля:
+  py -3 tools\bootstrap.py
+  py -3 tools\build_qemu.py
+  (лог сборки: logs\build-qemu.log)
+
+Cydia: добавьте свой IPA кнопкой «Cydia IPA», затем ideviceinstaller -i <ipa>.

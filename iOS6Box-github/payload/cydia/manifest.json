@@ -1,0 +1,16 @@
+{
+  "kind": "jailbreak-payload-manifest",
+  "target": "iOS 6.x armv7",
+  "note": "Describes what a user-supplied Cydia IPA must contain. No packages are bundled or downloaded.",
+  "required_app": {
+    "bundle_id": "com.saurik.Cydia",
+    "executable": "Cydia",
+    "info_plist": "Info.plist"
+  },
+  "required_daemons": [
+    "com.saurik.Cydia.Startup.plist"
+  ],
+  "install_via": "installation_proxy (ideviceinstaller) over the emulated usbmux bridge",
+  "user_supplied_file": "Cydia.ipa",
+  "verified_by": "ios6box.jailbreak.validate_ipa"
+}

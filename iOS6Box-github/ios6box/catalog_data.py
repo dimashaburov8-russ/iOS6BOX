@@ -1,0 +1,107 @@
+"""Embedded subset of the Light Touch firmware catalog (iOS 6 builds only).
+
+Source: samhenrigold/LightTouchMac, LightTouchMac/Resources/firmware-catalog.json
+The entries below are mechanical copies of the public catalogue fields we need:
+SHA-1, size, AES keys and the machine recipe. No firmware bytes are stored here.
+"""
+
+CATALOG = {
+    "format": "ios6box-catalog/1",
+    "source": "https://github.com/samhenrigold/LightTouchMac/blob/main/LightTouchMac/Resources/firmware-catalog.json",
+    "entries": [
+        {
+            "id": "n88ap-10B141",
+            "board": "n88ap",
+            "product": "iPhone2,1",
+            "machine": "n88",
+            "version": "6.1",
+            "build": "10B141",
+            "status": "experimental",
+            "sha1": "db88aa859cb15af1c70e5e4b30e4056367bd998d",
+            "bytes": 822631819,
+            "recipe": {"name": "n88", "storage": "16g", "system_mib": 1536, "boot": "kboot"},
+            "keys": {
+                "iBSS": {"file": "iBSS.n88ap.RELEASE.dfu", "iv": "5ecc87c1efb6d8fcf22147d0e7e035ed", "key": "a9c9c3e585dc44de759108d7e61a0a94599d85afafadd239fa75f0ce09365585"},
+                "iBEC": {"file": "iBEC.n88ap.RELEASE.dfu", "iv": "9ca57196cedafeca2b51bede45822a18", "key": "f28a258f8ffb1de8cf7f630c6c769a2a503201cadc736d70f8f53bb24b399d9c"},
+                "iBoot": {"file": "iBoot.n88ap.RELEASE.img3", "iv": "20cfebd354dcd579c9e70ad7d8e0bd59", "key": "b0a63506505a043559f292c4a9f177f6b109ef6d514f01ef3e6e52a936646c9a"},
+                "LLB": {"file": "LLB.n88ap.RELEASE.img3", "iv": "950b87cf453f7108156fb22a104bb1d5", "key": "8e53e37b6f789313a9f2bf4cef886a3148273e57f95de6203cb837a46643dfe1"},
+                "DeviceTree": {"file": "DeviceTree.n88ap.img3", "iv": "59acf9cc1a48aedcba73c6d2c8019032", "key": "8e3a99543c7d9c8bbc98b78caebda7bd591677803eb041b7ed29fb0dba8557a9"},
+                "kernelcache": {"file": "kernelcache.release.n88", "iv": "281a3b5bf72f95460dd293a9d7a6ad7d", "key": "16144cacd9fbcfc4bb05d9c78bbef1e2005ec63a6d30b42c34e1fd7503389501"},
+                "RestoreRamDisk": {"file": "048-0142-003.dmg", "iv": "81b3ed385351e496bdf2db0db8ff0c1d", "key": "553273df8f2bfc90509354fdfcfebe3e4c5709a790ef9e72923ad5e5a124c2e3"},
+                "UpdateRamDisk": {"file": "048-0136-003.dmg", "iv": "b921341ae2266ec2058dd654027ab67a", "key": "72dca1aa0a9f505e59a1004f89f17b0973f95a687c238ef7beefb5c12636f3a1"},
+                "rootfs": {"file": "038-5806-123.dmg", "key": "47d6a1e876dbd3807d2628c32f934525e48fa787f605ee90d209701a76868831def85c5a"},
+            },
+        },
+        {
+            "id": "n88ap-10B146",
+            "board": "n88ap",
+            "product": "iPhone2,1",
+            "machine": "n88",
+            "version": "6.1.2",
+            "build": "10B146",
+            "status": "experimental",
+            "sha1": "17174031c923080be0b7cfa6f550aa8008b63583",
+            "bytes": 822609618,
+            "recipe": {"name": "n88", "storage": "16g", "system_mib": 1536, "boot": "kboot"},
+            "keys": {
+                "kernelcache": {"file": "kernelcache.release.n88", "iv": "1a39fcdd3686e672923bf16327afd8ed", "key": "65e749a4c70fb7d0dadfb2d614f74e956342b433986bce08add5740caa8fd97d"},
+                "rootfs": {"file": "048-0896-002.dmg", "key": "7ea65d98990caf5db0d92c4a7f5938fe850b3c511de24fdf1f8460ec98caa8698f5fc779"},
+            },
+        },
+        {
+            "id": "n81ap-10B144",
+            "board": "n81ap",
+            "product": "iPod4,1",
+            "machine": "iPod-Touch-4G",
+            "version": "6.1",
+            "build": "10B144",
+            "status": "experimental",
+            "sha1": "8bc0f54ef70cab0573b635fc56764397116d4d1b",
+            "bytes": 888641886,
+            "recipe": {"name": "n81", "storage": "16g", "system_mib": 1280, "boot": "kboot"},
+            "keys": {
+                "iBSS": {"file": "iBSS.n81ap.RELEASE.dfu", "iv": "0a0e6f2107a61726132d2add8b6aa599", "key": "b16fc642fd06e45b0e1bd9f7f1a869d7124a5206bc901d23562f3318aa4c3af7"},
+                "iBEC": {"file": "iBEC.n81ap.RELEASE.dfu", "iv": "695a697f82978c55769b11f9753d404f", "key": "56a77bbbc4e9a493a9bd6a28d41bdd6dcf8681d77f4098e9e9837beca064261e"},
+                "iBoot": {"file": "iBoot.n81ap.RELEASE.img3", "iv": "3adba6c2b12a19df845e99483422f58e", "key": "66dfd7ff5b3099cdc79bdebd67d290bde0448e4f195fddbe4f65d997d4edd2fe"},
+                "LLB": {"file": "LLB.n81ap.RELEASE.img3", "iv": "cb9c3d41672f9fab255b5f9dac29b3d3", "key": "237947640cf380e99bcb2523fc0873519ac940ea1b38e6a6a1f7aa534b93c442"},
+                "DeviceTree": {"file": "DeviceTree.n81ap.img3", "iv": "090a81f5bb55a38a84800e92992880b0", "key": "c197ef070ccd548edefe83eaf66db807ee3aacf3ab4e6d7dfb720240a0e34f91"},
+                "kernelcache": {"file": "kernelcache.release.n81", "iv": "0081f10aca95947882619bad60ee93b4", "key": "c1fcc093f92bda33f6574226c570c841986c26eb41d30a69d2ff4e05086800aa"},
+                "RestoreRamDisk": {"file": "048-0804-001.dmg", "iv": "6124b49aefe5d9d021e2a00212db67bd", "key": "a79d15c937448703644ddcb2f18384dda9ad3d2efe9f9448473deca1a2581ced"},
+                "UpdateRamDisk": {"file": "048-0785-001.dmg", "iv": "dc9bb3b13453edc0759c4232af9753ed", "key": "422e38aa251e8b58ad41f5c4d12348360358d1c56b6b5bd5ce7fb2c00d105af5"},
+                "rootfs": {"file": "048-0819-001.dmg", "key": "9d4aa60414c4656ef3ecded3315e8717f0c6f308f19bc34e7a8d3fcb8787f7ea58ac2f1a"},
+            },
+        },
+        {
+            "id": "n81ap-10B329",
+            "board": "n81ap",
+            "product": "iPod4,1",
+            "machine": "iPod-Touch-4G",
+            "version": "6.1.3",
+            "build": "10B329",
+            "status": "experimental",
+            "sha1": "c9c8efb5663b8ab5faece095cefd03aa7d499f5e",
+            "bytes": 888906964,
+            "recipe": {"name": "n81", "storage": "16g", "system_mib": 1280, "boot": "kboot"},
+            "keys": {
+                "kernelcache": {"file": "kernelcache.release.n81", "iv": "dea050a8779eb60ffa8ce218815b5223", "key": "7461ecd185b3ddf75d1dfcdf88dc9cd601d055e03e016fd5f0b482159fcf4d56"},
+                "rootfs": {"file": "048-2642-005.dmg", "key": "625003a349494ed7fc1972d30f7cf840f8bbff11b2d493593017d0606d88605b7fad5e61"},
+            },
+        },
+        {
+            "id": "n90ap-10B144",
+            "board": "n90ap",
+            "product": "iPhone3,1",
+            "machine": "iPhone-4",
+            "version": "6.1",
+            "build": "10B144",
+            "status": "experimental",
+            "sha1": "2dcaae314ae8e0a353ad43010159cf15f7f6bd4e",
+            "bytes": 938516113,
+            "recipe": {"name": "n90", "storage": "16g", "system_mib": 1280, "boot": "kboot"},
+            "keys": {
+                "kernelcache": {"file": "kernelcache.release.n90", "iv": "916fa4a426eb1ddd0d61d90244e093d7", "key": "fa8f887fa67031e4951f5b6dacdbe32a796a2899b1942774cf768c27d78e841a"},
+                "rootfs": {"file": "048-0820-001.dmg", "key": "751775f5f345c9632fcc52876c63cffffd5b05b28b402986e3e0898c2fb8c58051bfd575"},
+            },
+        },
+    ],
+}
