@@ -1,0 +1,65 @@
+name: Prepare iOS 6 device (no Mac needed)
+
+# Upload these files to a NEW GitHub repo (or use an existing one), keep this
+# workflow, and push a tag. The macOS runner does the one step a Windows PC
+# cannot: FirmwareKit's HFS+ volume editing. The prepared device directory is
+# then downloadable from the workflow artifacts (also via nightly.link).
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["prepare-ios6-*"]
+
+jobs:
+  prepare:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Swift
+        run: swift --version
+
+      - name: Clone Light Touch
+        run: git clone --depth 1 https://github.com/samhenrigold/LightTouchMac.git LightTouchMac
+
+      - name: Build FirmwareKit CLI
+        working-directory: LightTouchMac/Packages/FirmwareKit
+        run: swift build -c release --product FirmwareKitCLI
+
+      - name: Download iOS 6.1 IPSW (iPhone 3GS)
+        run: |
+          mkdir -p firmware
+          curl -fL --retry 3 -o firmware/iPhone2,1_6.1_10B141_Restore.ipsw \
+            "https://archive.org/download/iOS_Firmware_Exhibit_Collection/iPhone2%2C1_6.1_10B141_Restore.ipsw"
+          shasum -a 1 firmware/iPhone2,1_6.1_10B141_Restore.ipsw
+          test "$(shasum -a 1 firmware/iPhone2,1_6.1_10B141_Restore.ipsw | cut -d' ' -f1)" = \
+            "db88aa859cb15af1c70e5e4b30e4056367bd998d"
+
+      - name: Get prebuilt guest tools from Light Touch
+        run: |
+          URL=$(curl -fsSL https://api.github.com/repos/samhenrigold/LightTouchMac/releases/latest \
+            | jq -r '.assets[] | select(.name | contains("universal.zip")) | .browser_download_url')
+          curl -fL --retry 3 -o LightTouchMac.zip "$URL"
+          unzip -q LightTouchMac.zip
+          mkdir -p guest
+          aa extract -d guest -i "Light Touch.app/Contents/Resources/Guest/guest.aar"
+          test -d guest/guest-tools
+
+      - name: Prepare jailbroken device
+        run: |
+          FW=LightTouchMac/Packages/FirmwareKit/.build/release/firmwarekit
+          "$FW" create \
+            --catalog LightTouchMac/LightTouchMac/Resources/firmware-catalog.json \
+            --id n88ap-10B141 \
+            --ipsw firmware/iPhone2,1_6.1_10B141_Restore.ipsw \
+            --guest-tools guest/guest-tools \
+            --out device \
+            --jailbreak --skip-setup
+
+      - name: Upload prepared device
+        uses: actions/upload-artifact@v4
+        with:
+          name: n88ap-10B141-jailbroken
+          path: device/
+          retention-days: 90
