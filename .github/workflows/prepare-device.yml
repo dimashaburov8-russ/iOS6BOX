@@ -1,5 +1,9 @@
 name: Prepare iOS 6 device (no Mac needed)
 
+# GitHub's free macOS runner does the one step a Windows PC cannot:
+# FirmwareKit's HFS+ volume editing. Everything is downloaded from public
+# releases; no Apple firmware or Cydia code is stored in this repository.
+
 on:
   workflow_dispatch:
   push:
@@ -36,19 +40,19 @@ jobs:
       - name: Download and verify iOS 6.1 IPSW (iPhone 3GS)
         run: |
           mkdir -p firmware
-          curl -fL --retry 3 -o firmware/iPhone2,1_6.1_10B141_Restore.ipsw \
-            "https://archive.org/download/iOS_Firmware_Exhibit_Collection/iPhone2%2C1_6.1_10B141_Restore.ipsw"
-          SUM=$(shasum -a 1 firmware/iPhone2,1_6.1_10B141_Restore.ipsw | cut -d' ' -f1)
+          curl -fL --retry 3 -o firmware/iPhone3,1_6.1.3_10B329_Restore.ipsw \
+            "https://secure-appldnld.apple.com/iOS6.1/091-2610.20130319.Bedr4/iPhone3,1_6.1.3_10B329_Restore.ipsw"
+          SUM=$(shasum -a 1 firmware/iPhone3,1_6.1.3_10B329_Restore.ipsw | cut -d' ' -f1)
           echo "sha1: $SUM"
-          test "$SUM" = "db88aa859cb15af1c70e5e4b30e4056367bd998d"
+          test "$SUM" = "f8c53328656f2708e1d2bcb793f12ae46dd4eb23"
 
       - name: Prepare jailbroken device
         run: |
           FW="Light Touch.app/Contents/MacOS/firmwarekit"
           "$FW" create \
             --catalog "Light Touch.app/Contents/Resources/firmware-catalog.json" \
-            --id n88ap-10B141 \
-            --ipsw firmware/iPhone2,1_6.1_10B141_Restore.ipsw \
+            --id n90ap-10B329 \
+            --ipsw firmware/iPhone3,1_6.1.3_10B329_Restore.ipsw \
             --guest-tools "$GUEST_TOOLS" \
             --out device \
             --jailbreak --skip-setup
@@ -58,6 +62,6 @@ jobs:
       - name: Upload prepared device
         uses: actions/upload-artifact@v4
         with:
-          name: n88ap-10B141-jailbroken
+          name: n90ap-10B329-jailbroken
           path: device/
           retention-days: 90
